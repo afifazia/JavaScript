@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Arrays Practice </title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <script>
+        const levels = [10, 20, 50, 80, 100];
+        for (const level of levels) {
+            console.log(`Player Level: ${level}`);
+        };
+
+        const shopping = [
+            "Milk",
+            "Eggs",
+            "Bread",
+            "Butter",
+            "Cheese",
+            "Ramen"
+        ];
+        for (let i = 0; i < shopping.length; i++) {
+            console.log(`${i + 1}. ${shopping[i]}`);
+        }
+
+        const weapons = [
+            "Sword",
+            "Bow",
+            "Axe",
+            "Legendary Sword",
+            "Dagger",
+            "Chain Saw",
+            "Crow Bar"
+        ];
+        for (const weapon of weapons) {
+            if (weapon === 'Legendary Sword') {
+                console.log('Legendary Sword Found!');
+                break;
+            }
+            console.log(weapon);
+        }
+
+        const items = [
+            "Potion",
+            "Broken Potion",
+            "Shield",
+            "Broken Potion",
+            "Helmet",
+            "Dagger",
+            "Bow & Arrow",
+            "Broken Potion"
+        ];
+        // for(let x = 0; x < items.length; x++) {
+        //     if (items[x] === "Broken Potion") {
+        //         console.log('Its broken!');
+        //         continue;
+        //     }
+        //     console.log(`${x}. ${items[x]}`);
+        // }
+        for (const item of items) {
+            if (item === "Broken Potion") {
+                //console.log('Its broken!');
+                continue;
+            }
+            console.log(item);
+        };
+
+        const players = [
+            {
+                username: "Lilith",
+                coins: 100
+            },
+            {
+                username: "Lucifer",
+                coins: 250
+            },
+            {
+                username: "Azazil",
+                coins: 500
+            }
+        ];
+        for(const player of players) {
+            console.log(player);
+        };
+        for(let c = 0; c < players.length; c++) {
+            console.log(`${c + 1}. ${players[c].username} has ${players[c].coins} coins.`);
+            console.log(`After 100 Bonus: ${players[c].coins += 100}`);
+        }
+        console.log(players);
+
+        
+        const animals = ["Cat", "Dog", "Bird"];
+        for (let i = 0; i < animals.length; i++) {
+            console.log(`${i}: ${animals[i + 1]}`);
+        }
+
+        const fruits =["Apple", "Banana", "Apple", "Orange", "Apple"];
+        let count = 0;
+        for(let a = 0; a < fruits.length; a++) {
+            if (fruits[a] === "Apple") {
+                count++;
+            }
+        }
+        console.log(`Apple was written ${count} times.`);
+
+
+        const biggestNum = [33, 58, 40, 57, 287, 876];
+        let maxNumber =  biggestNum[0];
+        for(let b = 0; b < biggestNum.length; b++) {
+            if (biggestNum[b] > maxNumber) {
+                maxNumber = biggestNum[b];
+            }
+        }
+        console.log(maxNumber);
+
+
+        const smallest = [5, 8, 2, 10];
+        let smallestNumber = smallest[0];
+        for(let s = 0; s < smallest.length; s++) {
+            if(smallest[s] < smallestNumber) {
+                smallestNumber = smallest[s];
+            }
+        }
+        console.log(smallestNumber);
+    </script>
+</body>
+</html>

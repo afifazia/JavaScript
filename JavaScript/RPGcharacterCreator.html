@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        button {
+            border: none;
+            border-radius: 6px;
+            background-color: rgb(90, 109, 128);
+            padding: 12px 12px;
+            cursor: pointer;
+        }
+        p {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        body {
+            background-color: gainsboro;
+        }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG Character Creator</title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <button onclick="generateCharacter()">Click to get a Random Character</button>
+</body>
+</html>
+
+<script>
+    function getRace() {
+        const randomRace = Math.random() * 4;
+
+    let raceResult = '';
+    if (randomRace < 1) {
+        raceResult = 'Vampire';
+    }
+    else if (randomRace < 2) {
+        raceResult = 'Ogre';
+    }
+    else if (randomRace < 3) {
+        raceResult = 'Elf';
+    }
+    else {
+        raceResult = 'Centaur'
+    }
+    return raceResult;
+    }
+
+    function getWeapon() {
+        const randomWeapon = Math.random() * 4;
+
+    let weaponResult = '';
+    if (randomWeapon < 1) {
+        weaponResult = 'Sword';
+    }
+    else if (randomWeapon < 2) {
+        weaponResult = 'Hammer';
+    }
+    else if (randomWeapon < 3) {
+        weaponResult = 'Chain Saw';
+    }
+    else {
+        weaponResult = 'Crowbar'
+    }
+    return weaponResult;
+    }
+
+    function getPet() {
+        const randomPet = Math.random() * 4
+
+    let petResult = '';
+    if (randomPet < 1) {
+        petResult = 'Dragon';
+    }
+    else if (randomPet < 2) {
+        petResult = 'Pheonix';
+    }
+    else if (randomPet < 3) {
+        petResult = 'Werewolf'
+    }
+    else {
+        petResult = 'Gollum'
+    }
+    return petResult;
+    }
+
+    function generateCharacter() {
+        const race = getRace();
+        const weapon = getWeapon();
+        const pet = getPet();
+
+        alert(`Your Race: ${race}\nYour Weapon: ${weapon}\nYour Pet: ${pet}`)
+    }
+</script>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loops</title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <!-- A LOOP REPEATS A BLOCK OF CODE -->
+
+<script>
+    //FOR LOOP
+    for (let repeat = 1; repeat <= 10; repeat++) {
+        console.log('Hello! Beelzebub');
+    }
+
+
+    const favouriteGames = [
+        'Apex Predator',
+        'Eclipse',
+        'Rogue Snipe',
+        'Arcane',
+        'Valkyrie',
+        'Phantom',
+        'Oblivion'
+    ]; 
+
+    for (let favGames of favouriteGames) {
+        console.log(`Favorite Game: ${favGames}`);
+    }
+
+    for (let i = 1; i < favouriteGames.length; i++) {
+        console.log(i, favouriteGames[i]);
+    }
+
+
+    const scores = [10, 20, 30, 40, 50, 60];
+    for (let score of scores) {
+        console.log(score);
+    }
+
+    for(let x = 0; x < scores.length; x++) {
+        console.log(`Index ${x}: ${scores[x]}`);
+    }
+
+    //break: Stop the loop immediately
+    const names = [
+        'Azazil',
+        'Lilith',
+        'Beezlebub',
+        'Lucifer',
+        'Asmodeus',
+        'Tchort',
+        'Drekavac'
+    ];
+
+    for (let name of names) {
+        if (name === 'Tchort') {
+            console.log(`Found ${names[5]}!`);
+            break; //When 'Tchort' name found, end the loop immediately
+        }
+        console.log(name);
+    }
+
+    //continue: It only skips the current iteration
+    const nums = [10, 20, 30, 40, 66, 50, 60];
+    for (let num of nums) {
+        if (num === 66) {
+            continue;
+        }
+        console.log(num);
+    }
+
+    const n = [
+        {
+        n1: 'Azazil',
+        n2: 'Lilith',
+        n3: 'Beezlebub',
+        n4: 'Lucifer',
+        n5:'Asmodeus',
+        n6: 'Tchort',
+        n7: 'Drekavac'
+        },
+
+        {
+            name: 'Lucifer',
+            email: 'lucifer567@gmail.com'
+        }
+    ];
+    console.log(n[1].email);
+    console.log(n.length);
+</script>    
+</body>
+</html>

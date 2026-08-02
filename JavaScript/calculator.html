@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+
+        button {
+            background-color: rgb(100, 100, 100);
+            color: white;
+            font-size: 20px;
+            padding: 12px 12px;
+            border-radius: 26px;
+            border: none;
+            height: 50px;
+            width: 50px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .operators {
+            background-color: rgb(254, 160, 10);
+            color: white;
+            font-size: 20px;
+            padding: 12px 12px;
+            border-radius: 26px;
+            border: none;
+            height: 50px;
+            width: 50px;
+        }
+
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Calculator </title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+
+    <button onclick="
+    calculation = 1;
+    console.log(`${calculation}`); 
+    "> 1 </button>
+
+    <button onclick="
+    calculation = 2;
+    console.log(`${calculation}`); 
+    "> 2 </button>
+
+    <button onclick="
+    calculation = 3;
+    console.log(`${calculation}`); 
+    "> 3 </button>
+
+    <button class="operators" 
+    onclick="
+    calculation = '+';
+    console.log(`${calculation}`); 
+    "> + </button> <br><br>
+
+    <button onclick="
+    calculation = 4;
+    console.log(`${calculation}`); 
+    "> 4 </button>
+
+    <button onclick="
+    calculation = 5;
+    console.log(`${calculation}`); 
+    "> 5 </button>
+
+    <button onclick="
+    calculation = 6;
+    console.log(`${calculation}`); 
+    "> 6 </button>
+
+    <button class="operators"
+    onclick="
+    calculation = '-';
+    console.log(`${calculation}`); 
+    "> - </button> <br><br>
+
+    <button onclick="
+    calculation = 7;
+    console.log(`${calculation}`); 
+    "> 7 </button>
+
+    <button onclick="
+    calculation = 8;
+    console.log(`${calculation}`); 
+    "> 8 </button>
+
+    <button onclick="
+    calculation = 9;
+    console.log(`${calculation}`); 
+    "> 9 </button>
+
+    <button class="operators"
+    onclick="
+    calculation = '*';
+    console.log(`${calculation}`); 
+    "> * </button> <br><br>
+
+    <button onclick="
+    calculation = 0;
+    console.log(`${calculation}`); 
+    "> 0 </button>
+
+    <button onclick="
+    calculation = '.';
+    console.log(`${calculation}`); 
+    "> . </button>
+
+    <button onclick="
+    calculation = '=';
+    console.log(`${calculation}`); 
+    "> = </button>
+
+    <button class="operators"
+    onclick="
+    calculation = '/';
+    console.log(`${calculation}`); 
+    "> / </button> <br><br>
+
+    <button style="font-size: 14px;"> Clear </button>
+
+</body>
+</html>
+
+<script>
+
+let calculation = '';
+
+</script>

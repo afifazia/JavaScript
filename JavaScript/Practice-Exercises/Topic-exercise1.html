@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 1</title>
+    <link rel="icon" href="/FavIcon/eaglefavicon.webp">
+</head>
+<body>
+
+    <button class="change-bg-color" style="border: none; padding: 10px; border-radius: 6px;">
+        Change Color 
+    </button>
+
+    <button class="change-text" style="border: none; padding: 10px; border-radius: 6px;">
+        Learning JavaScript
+    </button>
+
+    <script>
+        /* Syntax: addEventListener(eventName, callback) 
+        It doesn't let you invent an arbitrary eventName and have the browser magically fire it when 
+        something happens. The eventName has to match an event the browser (or some code) actually 
+        dispatches. */
+        function changeBgColor() {
+                const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+                changeColor.style.backgroundColor = randomColor;
+        }
+        const changeColor = document.querySelector('.change-bg-color');
+        changeColor.addEventListener('click', changeBgColor);
+
+        /* Step 1: Math.random()
+        This gives you a random decimal number between 0 and 1 (like 0.7823...). Every time you call it, 
+        you get a different number.
+
+        Step 2: Math.random() * 16777215
+        We multiply that random decimal by 16777215. That specific number is important, it's the highest 
+        possible value a color can have in hex color codes (#FFFFFF in decimal is exactly 16777215). 
+        So this stretches our random 0–1 number into a random number between 0 and 16777215.
+        Why that number? A hex color like #FF5733 has 6 digits, and each pair of digits (FF, 57, 33) 
+        represents red, green, and blue values from 00 to FF (0–255). All three pairs combined can 
+        represent 16,777,216 different colors total (256 × 256 × 256), so the highest one is 16777215.
+
+        Step 3: Math.floor(...)
+        Math.random() * 16777215 gives us a decimal like 9482037.4521. But colors don't have decimals, 
+        we need a whole number. Math.floor() rounds that down to the nearest whole number, e.g. 9482037.
+
+        Step 4: .toString(16)
+        Numbers in JS are normally in base 10 (decimal). But hex colors are written in base 16. Calling 
+        .toString(16) converts our decimal number into a hexadecimal string, e.g. 9482037 becomes
+        "90b6b5".
+
+        Step 5: '#'
+        Hex colors need a # in front, so we just glue that on at the start, giving us something like 
+        "#90b6b5", a valid CSS color. .padStart(6, '0') just adds extra 0s to the front, if the string 
+        is shorter than 6 characters.
+
+        Put together: every click generates a fresh random number, turns it into hex, and slaps a # on 
+        it, giving you a random color string ready to use. */
+
+        function changeText () {
+            changeButtonText.textContent = 'I clicked this button!';
+        }
+
+        const changeButtonText = document.querySelector('.change-text');
+        changeButtonText.addEventListener('click', changeText);
+
+    </script>
+
+</body>
+</html>

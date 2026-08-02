@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Functions </title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    
+</body>
+</html>
+
+<script>
+
+    function sayHello() {
+    console.log('Hello Everyone!'); //This just creates a function not run it
+    }
+    // We can call a function many times
+    // To call the function
+    sayHello(); 
+    sayHello();
+
+    //A function can have multiple lines of code
+    function makeCoffee() {
+        console.log('Boil a Cup of Milk');
+        console.log('Add Coffee & Sugar');
+        console.log('Stir & Coffee is Ready!');
+    }
+    makeCoffee();
+    makeCoffee();
+
+    //Instead of Hardcoding a name, we can do this
+    function goodMorning(name) {
+        console.log(`Goodmorning! ${name}`)
+    }
+    goodMorning('Lucifer');
+    goodMorning('Lilith');
+    goodMorning('Azazil');
+
+    //name is a Parameter while Azazil is an Argument. 
+    //So in short Parameter is a variable & Argument is the value.
+
+    //Functions can have multiple Parameters
+    function introduction(name, age) {
+        console.log(`Name: ${name}\nAge: ${age}`);
+    }
+    introduction('Dostroveski', 46);
+    introduction('Franz Kafka', 37);
+    introduction('Sylverter', 23);
+
+    //If we make a variable inside function, it will only exist inside that function.
+    function scopeTest() {
+        let age = 19; // age is a Local Variable, bcz it only exist inside a function.
+    }
+    //console.log(`${age}`);
+    scopeTest();
+
+    //Works bcz lastName is a Global Variable, meaning it's not inside a function.
+    let number = 999;
+    function scopeTest2() {
+        console.log(number); 
+    }
+    scopeTest2();
+
+    function add(a, b) {
+        console.log(a + b);
+    }
+    add(3, 8);
+    add(9,99);
+
+    //By using return, we can store the value.
+    function subtract(x, y) {
+        return x - y;
+    }
+    let result = subtract(5, 7);
+    console.log(result);
+
+    let result2 = subtract(6, 13);
+    console.log(result2);
+
+    //Return ends the function
+    function testing() {
+        console.log('Starting...');
+
+        return;
+
+        console.log('The End.'); //It never runs/makes it to the console.
+    }
+    testing();
+
+    //Functions calling functions.
+    function adding(e, f) {
+        return e + f;
+    }
+    function multiply(double) {
+        return double * 2;
+    }
+
+    let result3 = multiply(add(19, 67));
+    console.log(result3);
+
+    const greet = name => `Hello ${name}`;
+    console.log(greet('Lucifer'));
+
+    const adds = (a, b) => {
+    return a + b;
+    };
+    console.log(adds(2, 3));
+    
+
+    function calculateTax(price, tax = 0.1) { //0.1 is set as a default value
+        return price * tax;
+    }
+    console.log(Math.ceil(calculateTax(584, 0.2)));
+    console.log(Math.ceil(calculateTax(347)));
+
+    function greet2(name = 'There!') {
+        console.log(`Hello ${name}`);
+    }
+    greet2();
+    greet2('Khleesi')
+
+    function convertToFahrenheit(celsius, unit) {
+        console.log(`${celsius * 9 / 5 + 32} ${unit}`);
+    }
+    convertToFahrenheit(9, 'F');
+
+
+    function comparePrice(name, price, name2, price2) {
+        if (price > price2) {
+            return `${name} is expensive than ${name2}`;
+        }
+        else if (price2 > price) {
+            return `${name2} is expensive than ${name}`;
+        }
+        else {
+            return `Both cost the same`;
+        }
+    }
+    console.log(comparePrice('football', 450.99, 'chain saw', 450.99));
+
+    
+    function lowerCase(printLowerCase) {
+        console.log(printLowerCase.toLowerCase());
+    }
+    lowerCase('HI HOW ARE YOU!!');
+
+    function upperCase(printUpperCase) {
+        console.log(printUpperCase.toUpperCase());
+    }
+    upperCase('hiiii, how are youuu!');
+
+    function repeatTenTimes(printTenTimes) {
+        console.log(printTenTimes.repeat(10));
+    }
+    repeatTenTimes('Bruh!\n');
+
+
+    
+    </script>

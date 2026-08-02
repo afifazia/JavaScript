@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        button {
+            padding: 16px 16px;
+            color: white;
+            background-color: lightslategray;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 1px 2px 6px gray;
+            margin: 10px 10px;
+            transition: background-color 0.20s;
+        }
+        button:active {
+            translate: 1px 2px;
+        }
+        button:hover {
+            background-color: rgb(156, 178, 201);
+        }
+
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Variables </title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+
+    <!-- 
+    let: Use for variables whose value might change later.
+    const: Use for variables whose value should not be reassigned after creation.
+    var: The old way of declaring variables, we should avoid it in modern JavaScript unless you're dealing with old code -->
+
+    <h2 style="text-shadow: 2px 2px 5px rgb(116, 115, 115);
+    margin: 10px;"
+    > Cart Quantity: </h2>
+
+    <button title="Show Quantity" onclick="
+    console.log(`Cart Quantity: ${cartQuantity}`);
+    "> Show Quantity </button>
+
+    <button title="Add to Cart" onclick="
+    cartQuantity++; 
+    console.log(`Cart Quantity: ${cartQuantity}`);
+    "> Add to Cart </button>
+
+    <button title="Add +2 Items!" onclick="
+    cartQuantity += 2;
+    console.log(`2 Items Added: ${cartQuantity}`);
+    "> +2 </button>
+
+    <button title="Subtract -2 Items!" onclick="
+    cartQuantity -= 2;
+    console.log(`2 Items Subtracted: ${cartQuantity}`);
+    "> - 2 </button>
+
+    <button title="Add +4 Items!" onclick="
+    cartQuantity += 4;
+    console.log(`4 Items Added: ${cartQuantity}`);
+    "> +4 </button>
+
+    <button title="Subtract -4 Items!" onclick="
+    cartQuantity -= 4;
+    console.log(`4 Items Subtracted: ${cartQuantity}`);
+    "> - 4 </button>
+    
+    <button title="Remove From Cart" onclick="
+    cartQuantity -= 1;
+    console.log(`An Item has been Removed from your Cart!`);
+    console.log(`Cart Quantity: ${cartQuantity}`);
+    "> Remove From Cart </button>
+    
+    <button title="Reset Cart" onclick="
+    alert('Your Cart have been Reset!');
+
+    cartQuantity = 0;
+    console.log(`Your Cart have been Reset!`);
+    console.log(`Cart Quantity: ${cartQuantity}`);
+    "> Reset Cart </button> <br><br><br>
+
+    <button onclick="
+    const name = 'Lucifer';
+    console.log(`My Name Is ${name}`);
+    "> Name </button> 
+</body>
+</html>
+
+<script>
+
+    let cartQuantity = 0;
+
+</script>

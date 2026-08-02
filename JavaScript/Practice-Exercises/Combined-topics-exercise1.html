@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            margin-left: 6px;
+        }
+        button:hover{
+            box-shadow: 3px 3px 6px gray;
+            transition: 0.18s;
+        }
+
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <link rel="icon" href="/FavIcon/eaglefavicon.webp">
+</head>
+<body>
+
+    <h1 class="count-heading" style="margin-left: 120px;"> 0 </h1>
+
+    <button id="increase-btn" class="change-bg-color"> Increase </button>
+    <button id="decrease-btn" class="change-bg-color"> Decrease </button>
+    <button id="reset-btn" class="change-bg-color"> Reset </button>
+    <button id="add-five" class="change-bg-color"> +5 </button>
+
+<script>
+    let count = JSON.parse(localStorage.getItem('count')) || 0;
+    saveCurrentCount();
+    updateCount();
+
+    function updateCount() {
+        document.querySelector('.count-heading').textContent = `${count}`;
+    }
+    
+    function increaseCount() {
+        count += 1;
+        updateCount();
+        saveCurrentCount();
+    }
+
+    const increase = document.querySelector('#increase-btn');
+    increase.addEventListener('click', increaseCount);
+
+
+    function decreaseCount() {
+        count -= 1;
+        updateCount();
+        saveCurrentCount();
+    }
+
+    const decrease = document.querySelector('#decrease-btn');
+    decrease.addEventListener('click', decreaseCount);
+
+
+    function resetCount() {
+        count = 0;
+        updateCount();
+        localStorage.removeItem('count');
+    }
+
+    const reset = document.querySelector('#reset-btn');
+    reset.addEventListener('click', resetCount);
+
+
+    function addFivetoCount() {
+        count += 5;
+        updateCount();
+        saveCurrentCount();
+    }
+    const addPlusFive = document.querySelector('#add-five');
+    addPlusFive.addEventListener('click', addFivetoCount);
+
+
+    function changeBtnColor() {
+        const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+        this.style.backgroundColor = randomColor;
+    }
+    const changeBtnBgColor = document.querySelectorAll('.change-bg-color');
+    changeBtnBgColor.forEach(button => {
+        button.addEventListener('click', changeBtnColor);
+    })
+    /* querySelectorAll grabs all the elements with the same class & results in a NodeList (kind of array).
+    We can't call .addEventListener directly on a NodeList bcz a NodeList isn't a single element, 
+    it's a collection of them. So we loop through the collection with forEach loop, & inside the loop, 
+    'button' refers to one single element at a time. That single element does have .addEventListener, so 
+    that's where the call happens now. */
+
+    /* this.: Now changeBtnBgColor points to a whole list of buttons (NodeList), not one element. So 
+    changeBtnBgColor.style doesn't make sense anymore, a list doesn't have a .style property, only 
+    individual elements do. We need some way, inside the function, to say "the button that was actually 
+    clicked", not the whole list, not a fixed one, but whichever one triggered this specific click. That's
+    exactly what 'this.' gives you here. */
+
+    function saveCurrentCount() {
+        localStorage.setItem('count', JSON.stringify(count));
+    }
+</script>
+</body>
+</html>

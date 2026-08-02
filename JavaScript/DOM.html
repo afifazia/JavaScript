@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        button {
+            border: none;
+            border-radius: 6px;
+            background-color: lightslategray;
+            padding: 12px 12px;
+            cursor: pointer;
+        }
+        p {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        body {
+            background-color: gainsboro;
+        }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom</title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    
+    <h1 class="title"> Learning JavaScript </h1>
+    <button class="button-title" onclick="changeTitle()"> Change Title </button> <br><br><br>
+
+    <input type="text" class="user-input" placeholder="Type anything..." style="padding: 10px;" 
+    onkeydown="displayUserInputKeydown(event)">
+    <button onclick="displayUserInput()">Submit</button>
+    <p class="display-user-input">Output:</p>
+
+    <button class="btn">Button</button>
+
+<script>
+    // The DOM is JavaScript's representation of HTML as objects.
+    // Every HTML element become's an object that JavaScript can work with.
+
+    /* Just like in object's we find the object then find the property & update it, just like that DOM
+    works. Instead of player.coins, in DOM we'll have properties like button.innerHTML or 
+    heading.textContent. Meaning technically we're still working with objects & their properties. */
+
+    /* HTML is not alive. When the browser reads the HTML it creates the DOM (Converts HTML elements into
+    a tree of objects) & then JavaScript talks to the DOM, then JavaScript update's the objects 
+    (edit/update/create) & then browser update's what you see. JavaScript dosen't update the HTML file
+    directly, it updates the object's that the browser created & when an object changes, the browser 
+    update's what you see on the page. HTML file is only the starting blueprint, the DOM is the live 
+    webpage. JavaScript never edits your source file. */
+
+    function changeTitle() {
+        const heading = document.querySelector('.title');
+        heading.textContent = 'JavaScript is Awesome!';
+        heading.style.color = 'purple';
+
+        const buttonElement = document.querySelector('.button-title');
+        buttonElement.innerHTML = 'Good Job!';
+    };
+
+    // The entire page is represented by one big object called document
+    document.title = 'Document Object Model';
+
+    function displayUserInput() {
+        const userInput = document.querySelector('.user-input');
+        let extractUserInput = userInput.value;
+        document.querySelector('.display-user-input').textContent = `Output: ${extractUserInput}`;
+    }
+
+    function displayUserInputKeydown(event) {
+        if (event.key === 'Enter') {
+            displayUserInput();
+        }
+    } /* Events are simply things that happen e.g someone knocked on your door or turn the light on. 
+    While event listeners is like if something (event) happens, run this function*/
+
+    const button = document.querySelector('.btn');
+    button.addEventListener('click', () => {});
+</script>
+
+</body>
+</html>

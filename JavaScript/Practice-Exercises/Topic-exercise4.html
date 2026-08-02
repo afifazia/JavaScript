@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .music-style {
+            background-color: black;
+            color: gainsboro;
+        }
+        .gaming-style {
+            background-color: black;
+            color: gainsboro;
+            margin-left: 10px;
+        }
+        .tech-styling {
+            background-color: black;
+            color: gainsboro;
+            margin-left: 10px;
+        }
+
+        .change-color {
+            background-color: gainsboro;
+            color: black;
+        }
+
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Buttons</title>
+    <link rel="icon" href="/FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <button class="music music-style">Music</button>
+    <button class="gaming gaming-style">Gaming</button>
+    <button class="tech tech-styling">Tech</button>
+
+    <script>
+       const musicBtn = document.querySelector('.music');
+       const gamingBtn = document.querySelector('.gaming');
+       const techBtn = document.querySelector('.tech');
+
+       function toggleButton() {
+        this.classList.toggle('change-color');
+       }
+
+       musicBtn.addEventListener('click', toggleButton);
+       gamingBtn.addEventListener('click', toggleButton);
+       techBtn.addEventListener('click', toggleButton);
+    </script>
+
+</body>
+</html>

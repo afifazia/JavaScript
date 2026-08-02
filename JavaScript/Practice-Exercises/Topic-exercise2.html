@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heads or Tails</title>
+    <link rel="icon" href="/FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <button class="heads">Heads</button>
+    <button class="tails">Tails</button>
+    <div>
+        <p id="result"></p>
+    </div>
+
+    <script>
+
+        function printHeads() {
+            document.getElementById('result').innerHTML = `<p>You Choose Heads!</p>`;
+        }
+        const head = document.querySelector('.heads');
+        head.addEventListener('click', printHeads);
+        
+
+        function printTails() {
+            document.getElementById('result').innerHTML = `<p>You Choose Tails!</p>`;
+        }
+        const tail = document.querySelector('.tails');
+        tail.addEventListener('click', printTails);
+
+        // The <div id="result"></div> is an empty container placed right after the buttons, so anything 
+        // you put there naturally appears below them. Each click only replaces the content of that div, not
+        // the whole page.
+    </script>
+</body>
+</html>

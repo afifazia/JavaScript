@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        button {
+            border: none;
+            border-radius: 6px;
+            background-color: lightslategray;
+            padding: 12px 12px;
+            cursor: pointer;
+        }
+        p {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        body {
+            background-color: gainsboro;
+        }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Parameters</title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <button onclick="startBattle()">Click to get a Random Enemy!</button>
+</body>
+</html>
+
+<script>
+    // function greeting(name) {
+    //     alert(`Hello ${name}!\nWelcome Back!`)
+    // }
+    // greeting('Batman');
+    // greeting('Iron Man');
+    // greeting('Lucifer');
+
+    function getRandomEnemy() {
+        const randomEnemy = Math.random() * 4;
+
+    if (randomEnemy < 1) {
+        return 'Dragon';
+    }
+    else if (randomEnemy < 2) {
+        return 'Vampire';
+    }
+    else if (randomEnemy < 3) {
+        return 'Zombie';
+    }
+    else {
+        return 'Iron Man'
+    }
+    }
+
+    function fightEnemy(enemy) {
+
+        let fightResult = '';
+        if (enemy === 'Dragon') {
+            fightResult = 'RUNN! 🐲';
+        }
+        else if (enemy === 'Vampire') {
+            fightResult = 'Throw a Garlic Clove! 🧛🏼‍♂️'
+        }
+        else if (enemy === 'Zombie') {
+            fightResult = 'DW! you dont have a Brain 🧟🏼‍♂️'
+        }
+        else {
+            fightResult = 'May odds be in your Favour! 🙏🏼'
+        }
+
+        alert(`Enemy: ${enemy}\nResult: ${fightResult}`)
+    }
+
+    function startBattle() {
+        const enemy = getRandomEnemy();
+        fightEnemy(enemy);
+    }
+</script>

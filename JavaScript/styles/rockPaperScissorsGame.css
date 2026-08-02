@@ -1,0 +1,30 @@
+body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: black;
+        }
+
+        .move-button {
+            background-color: transparent;
+            height: 120px;
+            width: 120px;
+            border: none;
+            border-radius: 70px;
+        }
+        .move-icon {
+            height: 100px;
+            width: 100px;
+            border-radius: 70px;
+        }
+
+        .title {
+            display: block;
+            font-size: 30px;
+            margin-left: 20px;
+        }
+
+        .reset-css {
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+        }

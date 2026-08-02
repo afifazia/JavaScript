@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        button {
+            border: none;
+            border-radius: 6px;
+            background-color: lightslategray;
+            padding: 12px 12px;
+            cursor: pointer;
+        }
+        p {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        body {
+            background-color: gainsboro;
+        }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Animal Generator</title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <button onclick="GeneratingResultsforRAG()"> Click to get a Random Animal! </button>
+</body>
+</html>
+
+<script>
+    function getRandomAnimal() {
+        const randomAnimal = Math.random() * 5;
+
+        if (randomAnimal < 1) {
+            result = 'Cat';
+        }
+        else if (randomAnimal < 2) {
+            result = 'Snake';
+        }
+        else if (randomAnimal < 3) {
+            result = 'Lion';
+        }
+        else if (randomAnimal < 4) {
+            result = 'Dog';
+        }
+        else {
+            result = 'Horse';
+        }
+        return result;
+    }
+
+    function GeneratingResultsforRAG() {
+        const returnedAnimal = getRandomAnimal();
+
+    let animalFacts = '';
+    if (returnedAnimal === 'Cat') {
+        animalFacts = 'Cat\'s are spicy.';
+    }
+    else if (returnedAnimal === 'Snake') {
+        animalFacts = 'Snake\'s use their tongue\'s to smell the World.';
+    }
+    else if (returnedAnimal === 'Lion') {
+        animalFacts ='Lion\'s are Fearless!';
+    }
+    else if (returnedAnimal === 'Dog') {
+        animalFacts = 'Dog\'s are Loyal!';
+    }
+    else {
+        animalFacts = 'Horse\'s fought alongside Humans in war\'s.';
+    }
+
+    alert(`You Got: ${returnedAnimal}\n${animalFacts}`)
+    }
+
+</script>

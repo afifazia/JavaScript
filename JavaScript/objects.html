@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects</title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+     
+</body>
+</html>
+
+<script>
+    // Objects are containers that hold related data
+    const hero = {
+        name: 'Lilith',
+        health: 100,
+        weapon: 'Chain Saw',
+        level: 48,
+        canFly: true
+    }
+
+    console.log(hero.name);
+    console.log(hero.weapon);
+
+    hero.health = 99;
+    console.log(hero.health);
+
+    hero.gold = '10K';
+    console.log(hero.gold);
+
+    delete hero.canFly;
+    console.log(hero);
+
+
+    // another feature of objects is bracket notation. We use bracket notation when we cannot use dot 
+    // notation meaning when we call the property name in dot notation it will not understand the dash(-)
+    // and will treate it like math.
+    const pet = {
+        name: 'Azazil',
+        animal: 'Wolf',
+        age: 10,
+        energy: 100,
+        'which-power': 'Levitation',
+
+        introduce() {
+            return `Hi! I'm ${this.name} the ${this.animal}.`;
+        },
+
+        play() {
+            this.energy -= 10;
+            return `Energy: ${this.energy}`;
+        },
+
+        sleep() {
+            this.energy += 20;
+            return `Energy: ${this.energy}`;
+        }
+    }
+    console.log(pet.introduce());
+    console.log(pet.play());
+    console.log(pet.play());
+    console.log(pet.sleep());
+    console.log(pet['which-power']); // bracket notation
+    console.log(pet);
+
+
+    //Behavior of Objects
+    const object1 = {
+        message: 'Hello World!'
+    }
+    
+    const object2 = object1; //means that both have the same reference/path now.
+    console.log(object1 === object2); //true 
+
+    const object3 = {
+        message: 'Hello World!'
+    }
+    console.log(object3 === object1); //false bcz both their references are different even though 
+    //the values inside are the same.
+
+
+    const hero2 = {
+    health: 100
+    };
+
+    //Now player and enemy both share the same references as hero.
+    const player = hero2;
+    const enemy = hero2;
+
+    enemy.health = 20;
+
+    console.log(hero2.health); //Output: 20
+    console.log(player.health); //Output: 20
+    console.log(enemy.health); //Output: 20
+
+    /* They'll all be 20 bcz they all share the same references as hero, reference (house) and the
+    objects are the people living inside it and if one furniture changes, it will affect all 3 people
+    living inside that house */
+
+    //Destructuring: a shortcut to take properties out of an object
+    const object4 = {
+        name: 'Temporary Tattoos',
+        price: 9.99
+    }
+
+    // console.log(object4.name);
+    
+    const {name, price} = object4;
+    console.log(`${name}\n$${price}`);
+
+</script>

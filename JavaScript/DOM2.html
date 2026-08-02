@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 2</title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <h2 class="welcome"> Hello </h2>
+
+    <button onclick="heading.textContent = 'Welcome Back!'">
+        Change Greeting
+    </button>
+
+    <h2 class="title">Hello <i><b>World!</b></i> </h2>
+
+    <button>Hi!</button>
+    <button>Azazil</button>
+
+    <script>
+        const heading = document.querySelector('.welcome');
+        //heading.innerHTML = 'Hello <i>Lucifer</i>';
+
+        const heading2 = document.querySelector('.title');
+        console.log(heading2.textContent); //textContent gets or sets pure text
+
+        console.log(heading2.innerHTML); //innerHTML gets or sets the raw HTML
+        /* h2 will become like a box so innerHTML won't print <h2 class="title">Hello <b>World!</b></h2>
+        it will only print & will give you the HTML so the browser can build elements from it so the 
+        output will be: Hello <i><b>World!</b></i> */
+
+        const gettingButtons = document.querySelectorAll('button'); //show every button in a list called nodeList.
+        //Just like querySelector get's 1 element querySelectorAll get's a group of same elements
+        console.log(gettingButtons[2]);
+        console.log(gettingButtons); //NodeList, almost like an array
+    </script>
+
+</body>
+</html>

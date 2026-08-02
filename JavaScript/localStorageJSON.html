@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage & JSON</title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    
+</body>
+</html>
+
+<script>
+    const favouriteGame = {
+        title: 'Plants vs Zombies',
+        genre: 'Tower Defense',
+        'hours-Played': 5
+    }
+    console.log(favouriteGame['hours-Played']); //Bracket Notation
+    localStorage.setItem('favGame', JSON.stringify(favouriteGame));
+    console.log(localStorage.getItem('favGame'));
+
+    const userProfile = {
+        username: 'lucifer999',
+        level: 37,
+        coins: 100000,
+        isPremimum: true
+    }
+    localStorage.setItem('profile', JSON.stringify(userProfile));
+    console.log(localStorage.getItem('profile'));
+
+    userProfile.coins = 200000;
+    console.log(userProfile);
+
+    localStorage.setItem('profile', JSON.stringify(userProfile)); // the coins value got updated
+
+    localStorage.setItem('prof', JSON.stringify(userProfile));
+    console.log(localStorage.getItem('prof')); 
+
+    const obj = {
+        bla: 'bla blahh'
+    }
+    localStorage.setItem('object', JSON.stringify(obj));
+    localStorage.removeItem('object');
+    console.log(localStorage.getItem('object')); //It gives null
+
+    const test = {
+        see: 'What it does'
+    }
+    localStorage.setItem('Testing', test);
+
+</script>

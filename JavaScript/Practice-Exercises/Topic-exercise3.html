@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        button {
+            border: none;
+            border-radius: 6px;
+            background-color: lightslategray;
+            padding: 8px;
+            cursor: pointer;
+        }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Input</title>
+    <link rel="icon" href="/FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    <input type="text" placeholder="Enter your name..." class="user-input" 
+    onkeydown="submitUserInputKeydown(event)" style="padding: 8px; border-radius: 
+    6px; border: 1px solid gray;">
+    <button class="submit">Submit</button>
+    <div>
+        <p id="print"></p>
+    </div>
+
+    <script>
+        function submitUserInput() {
+            const inputText = document.querySelector('.user-input');
+            const text = inputText.value;
+            document.getElementById('print').innerHTML = `<p>Your Name is ${text}.</p>`;
+        }
+        const submit = document.querySelector('.submit');
+        submit.addEventListener('click', submitUserInput);
+
+
+        function submitUserInputKeydown(event) {
+            if (event.key === 'Enter') {
+                submitUserInput();
+            }
+        }
+
+        //Type Coercion
+        console.log('25' + 7); //257
+        console.log('25' - 7); //18
+    </script>
+</body>
+</html>

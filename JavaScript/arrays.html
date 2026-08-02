@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Arrays </title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    
+<script>
+    //AN ARRAY IS A GLOBAL ORDERED LIST/COLLECTION OF ELEMENTS/VALUES UNDER A SINGLE VARIABLE NAME.
+    
+    const favouriteGames = [
+        'Apex Predator',
+        'Eclipse',
+        'Rogue Snipe',
+        'Arcane',
+        'Valkyrie',
+        'Phantom',
+        'Oblivion'
+    ];
+
+    console.log(favouriteGames[0]); //Indexing always starts from 0
+    console.log(favouriteGames.length); //Tells how many values are in an array.
+
+    //This will always get the last value of an array no matter how many new values are inserted. Bcz
+    //.length starts counting from 1 while the indexing starts at 0, so if length is 7 then in indexing
+    //it will be from 0 - 6, so length(7) - 1 = 6
+    favouriteGames.push('Jinx'); //Added an element in the end of an array
+    console.log(favouriteGames [favouriteGames.length - 1]);
+
+
+    favouriteGames[1] = 'Zephyr'; //Update a value
+    console.log(favouriteGames[1]);
+
+    //includes asks if this element exists in an array, instead of looking manually
+    console.log(favouriteGames.includes('Arcane')); //returns true bcz it exists
+    console.log(favouriteGames.includes('PvZ')); //returns false bcz it dosen't exists
+
+    //splice removes the selected element from the array. 4 = index, 1 = remove 1 item 
+    console.log(favouriteGames.splice(4, 1));
+    console.log(favouriteGames); //element at index 4 is removed now 
+
+    console.log(favouriteGames.indexOf('Phantom')); //Tells on which index the element exist on
+    console.log(favouriteGames); //Prints the whole array
+
+
+    const shoppingList = [
+        'Milk',
+        'Bread',
+        'Ramen',
+        'Eggs',
+        'Wheat Flour'
+    ];
+
+    shoppingList.push('Cheese'); //Adds it in the end of an array
+    console.log(shoppingList);
+
+    shoppingList.pop(); //Removes the last item/value from an array & returns it
+    console.log(shoppingList);
+
+    //Inserts new elements at the start of an array & returns the new length
+    shoppingList.unshift('Butter'); 
+    console.log(shoppingList);
+
+    //Removes the 1st element of an array & returns the new length
+    shoppingList.shift();
+    console.log(shoppingList); 
+
+
+    const playersArr = [
+        player1 = {
+            username: 'azazil685',
+            level: 289,
+            coins: 3000000
+        },
+
+        player2 = {
+            username: 'lilith267',
+            level: 346,
+            coins: 5800000
+        },
+
+        player3 = {
+            username: 'lucifer999',
+            level: 999,
+            coins: 99900000
+        }
+    ];
+
+    console.log(playersArr[0]); //Prints player1 whole 
+    console.log(playersArr[0].username);
+
+    console.log(playersArr[1].coins);
+    console.log(playersArr[0].coins += 500);
+    console.log(playersArr);
+
+    localStorage.setItem('playersArr', JSON.stringify(playersArr));
+    console.log(localStorage.getItem('playersArr'));
+
+    console.log(playersArr[1].level = 459);
+    localStorage.setItem('playersArr', JSON.stringify(playersArr));
+    console.log(localStorage.getItem('playersArr'));
+
+
+    //Analogy: Start watching the movie at minute 10 & stop before minute 20
+    const numbersArr = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+    console.log(numbersArr.slice(2, 9)); //Output: from 30 to 90
+
+    // slice(2, 9) : 2 = the starting index, in the numbersArr array on index 2 is 30
+    // 9 = stop BEFORE this index, in the numbersArr array on index 9 is 100 BUT REMEMBER it says stop
+    // before 9 not AT 9. So from Index 2 to before 9 it will copy and print the elements in the array.
+
+    console.log(numbersArr.slice(3)); 
+    //Now bcz we just gave one value which is the starting index and didn't tell where to stop copying
+    // it will just start fro the index that you told and copy everything after it bcz we didn't gave
+    // the second value.
+
+
+    //TYPES OF ARRAYS
+
+    //Single Dimensional Array
+    const singleDarr = [1, 2, 3, 4, 5, 6]; //Linear list of elements in a single row.
+
+    //Multi-Dimensional Array, 2D Array or Matrix
+    const multiDarr = [[7, 9], [77, 99], [777, 999]]; //Arrays within an array
+
+    //Mixed/Heterogenous Array
+    const mixedArr = [true, 'Friday', 999, {key: 'value'}]; //Array with multiple types of data
+
+    //Sparse Arrays
+    const sparseArr = ['Mango', 'Pineapple', '', 'Lychee']; /* Index 2 is left empty, often left empty
+    on purpose to increase the .length property */
+    
+</script>
+</body>
+</html>

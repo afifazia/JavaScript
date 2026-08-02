@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Truthy & Falsy Values </title>
+    <link rel="icon" href="FavIcon/eaglefavicon.webp">
+</head>
+<body>
+    
+</body>
+</html>
+
+<script>
+
+    // Falsy Values are: false, '', 0, undefined, NaN or null. The one's not present in Falsy values are 
+    // all Truthy Values.
+
+    let cartQuantity = 0;
+    let quantity = cartQuantity;
+
+    // if (cartQuantity > 0) {
+    //     console.log('Cart has products!');
+    // }
+    // if (cartQuantity > 0) is the same as if (cartQuantity), if products are none it will output false.
+
+    if (cartQuantity) {
+        console.log(`Cart have ${quantity} products!`);
+    }
+    else {
+        console.log('No products!');
+    }
+
+    console.log(!0); // Now as we know 0 acts as false and the not operators turns true to false & false 
+    // to true, so the output will be true. Same goes for all the other Falsy Values.
+
+    console.log(!'');
+    console.log(!null);
+    console.log(!undefined);
+    console.log(!NaN);
+    console.log(!false);
+
+
+    // Shortcuts for if-else statements
+    let isOldEnough = true ? 'Yes' : 'No';
+    console.log(isOldEnough);
+
+    // let currency = 'PKR' || 'EUR';
+    let currency = '' || 'EUR';
+    console.log(currency);
+</script>
